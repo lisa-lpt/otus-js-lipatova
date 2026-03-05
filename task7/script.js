@@ -26,5 +26,12 @@ input.addEventListener('input', function() {
 		let paragraph = document.createElement('p');
 		paragraph.innerHTML = inputText;
 		container.prepend(paragraph);
+
+    input.value = "";
+
+		let paragraphsCounter = document.querySelectorAll("p");
+		if (paragraphsCounter.length > 5) {
+			paragraphsCounter[1].remove();
+		}
 	};
 });

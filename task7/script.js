@@ -1,3 +1,12 @@
+export function Task7(el) {
+    el.innerHTML = `
+         <input class="input">
+         <button class="button" hidden="hidden">Добавить</button>
+          <p> Paragraph1 </p>
+          <p> Paragraph2 </p>
+          <p> Paragraph3 </p>
+    `;
+
 // Сверстать страницу и подключить к ней файл со
 // скриптом. На странице должны быть три текстовых
 // параграфа, поле ввода и кнопка. Напишите скрипт,
@@ -7,11 +16,11 @@
 // содержащий текст из поля ввода.
 // 3.*Если параграфов становится больше 5, первый из
 // них удаляется.
-document.addEventListener('DOMContentLoaded', function(){
+
   
-const input = document.querySelector('.input');
-const button = document.querySelector('.button');
-const container = document.querySelector('.container');
+const input = el.querySelector('.input');
+const button = el.querySelector('.button');
+// const container = el.querySelector('.container');
 
 input.addEventListener('input', function() {
 		if (this.value.trim() != "") { 
@@ -21,17 +30,15 @@ input.addEventListener('input', function() {
 		}
 	});
 	
-	button.onclick  = function() {
-		let inputText = input.value;
-		let paragraph = document.createElement('p');
-		paragraph.innerHTML = inputText;
-		container.prepend(paragraph);
-
+	button.addEventListener("click", () => {
+		const newParagraph = document.createElement('p');
+    newParagraph.innerHTML = input.value;
+    el.appendChild(newParagraph);
     input.value = "";
 
-		let paragraphsCounter = document.querySelectorAll("p");
+		const paragraphsCounter = el.querySelectorAll("p");
 		if (paragraphsCounter.length > 5) {
-			paragraphsCounter[1].remove();
+			paragraphsCounter[0].remove();
 		}
-	};
-});
+	});
+};

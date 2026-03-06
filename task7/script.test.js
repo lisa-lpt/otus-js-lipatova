@@ -73,8 +73,13 @@ describe("Тесты для задачи про параграфы", () => {
     expect(newParagraphs.length).toBe(5);
   });
 
-  it("11. Существует ли div, для вставки новых параграфов", () => {
-    expect(el).toBeDefined();
+  it("11. Получить 5 параграфов", () => {
+      inputparagraph("There is text");
+      button.click();
+      inputparagraph("There is text");
+      button.click();
+      let newParagraphs = el.querySelectorAll("p");
+      expect(paragraphs.length + 2).toBe(newParagraphs.length);
   });
   
   it("12. Параграфы совпадают с тем, что было введено в инпут", () => {
